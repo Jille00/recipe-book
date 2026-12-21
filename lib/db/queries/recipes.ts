@@ -20,7 +20,9 @@ export interface RecipeWithDetails {
   servings: number | null;
   difficulty: Difficulty | null;
   imageUrl: string | null;
-  colour?: RecipeColour | null;
+  // Required on purpose: a query that forgets it must not compile, because the
+  // edit form would then save the recipe back without its picked colour.
+  colour: RecipeColour | null;
   nutrition: NutritionInfo | null;
   isPublic: boolean | null;
   code: string;
@@ -90,6 +92,7 @@ export async function getRecipeBySlug(
       servings: recipe.servings,
       difficulty: recipe.difficulty,
       imageUrl: recipe.imageUrl,
+      colour: recipe.colour,
       nutrition: recipe.nutrition,
       isPublic: recipe.isPublic,
       code: recipe.code,
@@ -132,6 +135,7 @@ export async function getRecipeById(id: string, userId?: string): Promise<Recipe
       servings: recipe.servings,
       difficulty: recipe.difficulty,
       imageUrl: recipe.imageUrl,
+      colour: recipe.colour,
       nutrition: recipe.nutrition,
       isPublic: recipe.isPublic,
       code: recipe.code,
@@ -185,6 +189,7 @@ export async function getRecipeByCode(
       servings: recipe.servings,
       difficulty: recipe.difficulty,
       imageUrl: recipe.imageUrl,
+      colour: recipe.colour,
       nutrition: recipe.nutrition,
       isPublic: recipe.isPublic,
       code: recipe.code,

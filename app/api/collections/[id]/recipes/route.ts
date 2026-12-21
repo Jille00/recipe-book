@@ -10,6 +10,7 @@ import {
   isUuid,
   readJsonObject,
 } from "@/lib/api-utils";
+import { isForeignKeyViolation } from "@/lib/public-profile";
 
 /**
  * Adds a recipe to one of the caller's collections. Body: `{ recipeId }`.
@@ -54,7 +55,7 @@ export async function POST(
       result = await addRecipeToCollection(id, session.user.id, recipeId);
     } catch (error) {
       // 23503 = foreign_key_violation: the recipe was deleted in the meantime.
-      if ((error as { code?: string } | null)?.code === "23503") {
+      if (isForeignKeyViolation(error)) {
         return NextResponse.json({ error: "Recipe not found" }, { status: 404 });
       }
       throw error;

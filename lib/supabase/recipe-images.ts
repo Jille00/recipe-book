@@ -57,7 +57,13 @@ export function recipeImagePath(url: string | null | undefined): string | null {
   if (!url || !base) return null;
   const prefix = `${base.replace(/\/+$/, "")}/storage/v1/object/public/${BUCKET}/`;
   if (!url.startsWith(prefix)) return null;
-  const path = decodeURIComponent(url.slice(prefix.length).split(/[?#]/)[0]);
+  let path: string;
+  try {
+    path = decodeURIComponent(url.slice(prefix.length).split(/[?#]/)[0]);
+  } catch {
+    // Malformed percent-encoding ("%E0%A4%A"): no stored object has this URL.
+    return null;
+  }
   // Reject anything that could step outside a user's folder.
   if (!path || path.includes("..") || path.startsWith("/")) return null;
   return path;

@@ -3,6 +3,7 @@ import { recipeTagNames } from "./tag-names";
 import { db, favorite, recipe, user } from "@/lib/db";
 import type { Difficulty } from "@/types/recipe";
 import { toRatingStats } from "@/lib/rating-stats";
+import { isForeignKeyViolation } from "@/lib/public-profile";
 
 export async function getUserFavorites(userId: string) {
   const favorites = await db
@@ -70,7 +71,7 @@ export async function addFavorite(
     return true;
   } catch (error) {
     // 23503 = foreign_key_violation -> recipe was deleted in the meantime
-    if ((error as { code?: string } | null)?.code === "23503") {
+    if (isForeignKeyViolation(error)) {
       return false;
     }
     throw error;

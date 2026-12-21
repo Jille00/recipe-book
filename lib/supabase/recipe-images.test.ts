@@ -29,6 +29,8 @@ describe("recipeImagePath", () => {
     `${BASE}/storage/v1/object/public/other-bucket/user-1/a.jpg`,
     `${PUBLIC}/user-1/../user-2/a.jpg`,
     `${PUBLIC}/user-1/%2E%2E/user-2/a.jpg`,
+    // Malformed percent-encoding, which decodeURIComponent throws on.
+    `${PUBLIC}/user-1/%E0%A4%A.jpg`,
   ])("rejects %j", (url) => {
     expect(recipeImagePath(url)).toBeNull();
   });

@@ -59,3 +59,8 @@ export function postgresErrorCode(error: unknown): string | undefined {
 export function isUniqueViolation(error: unknown): boolean {
   return postgresErrorCode(error) === "23505";
 }
+
+/** 23503: foreign_key_violation (the row being pointed at was just deleted). */
+export function isForeignKeyViolation(error: unknown): boolean {
+  return postgresErrorCode(error) === "23503";
+}

@@ -42,6 +42,12 @@ function fakeBucket(files: string[], { pageSize }: { pageSize?: number } = {}) {
 }
 
 describe("imagesSafeToDelete", () => {
+  it("is not blocked by another user's malformed image URL", () => {
+    expect(imagesSafeToDelete("u1", ["u1/a.jpg"], [`${PUBLIC}/u1/%E0%A4%A.jpg`])).toEqual([
+      "u1/a.jpg",
+    ]);
+  });
+
   it("keeps photos another user's recipe still shows", () => {
     expect(
       imagesSafeToDelete(
